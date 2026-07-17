@@ -205,7 +205,7 @@ button{ font-family:inherit; cursor:pointer; }
 }
 
 .hero-visual{
-  position:absolute; right:-4%; top:50%; transform:translateY(-50%);
+  position:absolute; right:5%; top:50%; transform:translateY(-50%);
   width:min(46vw, 620px); aspect-ratio:4/5;
   pointer-events:none;
 }
@@ -229,7 +229,7 @@ button{ font-family:inherit; cursor:pointer; }
   background:linear-gradient(200deg, rgba(23,17,11,0) 45%, rgba(23,17,11,.5) 100%);
 }
 
-.hero-inner{ position:relative; z-index:2; max-width:700px; padding-top:120px; }
+.hero-inner{ position:relative; z-index:2; max-width:700px; padding-top:120px; margin-left: 50px;}
 .hero-title{
   font-size:clamp(2.3rem, 5.4vw, 4.1rem);
   font-weight:600;
