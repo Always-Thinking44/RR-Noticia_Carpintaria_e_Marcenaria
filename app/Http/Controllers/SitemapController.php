@@ -12,6 +12,7 @@ class SitemapController extends Controller
         $staticUrls = [
             ['loc' => url('/'), 'priority' => '1.0'],
             ['loc' => route('products.index'), 'priority' => '0.9'],
+            ['loc' => route('gallery'), 'priority' => '0.8'],
             ['loc' => route('services'), 'priority' => '0.8'],
             ['loc' => route('about'), 'priority' => '0.8'],
             ['loc' => route('quote.create'), 'priority' => '0.9'],

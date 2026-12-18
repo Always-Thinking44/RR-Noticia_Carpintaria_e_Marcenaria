@@ -9,7 +9,7 @@ export default function BeforeAfterSlider({ beforeImage, afterImage, title }) {
 
     return (
         <div className="space-y-3">
-            <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-ivory-line bg-walnut select-none">
+            <div className="relative w-full aspect-[16/10] rounded-lg overflow-hidden border border-line bg-paper select-none">
                 <img
                     src={afterImage}
                     alt={`${title} — Depois`}
@@ -28,18 +28,18 @@ export default function BeforeAfterSlider({ beforeImage, afterImage, title }) {
                 </div>
 
                 <div
-                    className="absolute top-0 bottom-0 w-0.5 bg-gold-bright shadow"
+                    className="absolute top-0 bottom-0 w-0.5 bg-white shadow"
                     style={{ left: `${position}%` }}
                 >
-                    <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-gold-bright text-ink flex items-center justify-center font-bold text-xs shadow-lg">
+                    <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-wood text-white flex items-center justify-center text-xs shadow-md">
                         &#8596;
                     </div>
                 </div>
 
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-ink/80 text-cream text-xs font-mono uppercase">
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-charcoal/80 text-white text-xs">
                     Antes
                 </span>
-                <span className="absolute top-3 right-3 px-2.5 py-1 rounded bg-ink/80 text-gold-bright text-xs font-mono uppercase">
+                <span className="absolute top-3 right-3 px-2.5 py-1 rounded bg-charcoal/80 text-white text-xs">
                     Depois
                 </span>
             </div>
@@ -51,7 +51,7 @@ export default function BeforeAfterSlider({ beforeImage, afterImage, title }) {
                 value={position}
                 onChange={(e) => setPosition(Number(e.target.value))}
                 aria-label={`Comparar antes e depois de ${title}`}
-                className="w-full accent-gold cursor-pointer"
+                className="w-full accent-wood cursor-pointer"
             />
         </div>
     );
