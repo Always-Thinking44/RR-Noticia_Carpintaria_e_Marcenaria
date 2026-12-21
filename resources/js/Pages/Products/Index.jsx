@@ -1,4 +1,4 @@
-import { Head, Link, router } from '@inertiajs/react';
+﻿import { Head, Link, router } from '@inertiajs/react';
 import { useState } from 'react';
 import MainLayout from '../../Layouts/MainLayout';
 
@@ -27,18 +27,21 @@ export default function ProductsIndex({ products, categories = [], filters = {},
         <MainLayout whatsappContext="Olá R.R. Notícia! Estou a ver o vosso catálogo de produtos e gostaria de um orçamento.">
             <Head title={seo?.title ?? 'Catálogo — R.R. Notícia'} />
 
-            <section className="bg-paper border-b border-line py-14">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-3">
-                    <h1 className="text-4xl sm:text-5xl font-semibold text-charcoal">
-                        Catálogo de peças sob medida
+            <section className="bg-ink py-16 border-b border-walnut-light">
+                <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-4">
+                    <p className="font-mono text-xs uppercase tracking-[0.16em] text-gold-bright">
+                        Catálogo
+                    </p>
+                    <h1 className="text-4xl sm:text-5xl font-semibold text-cream-soft">
+                        Peças e soluções sob medida
                     </h1>
-                    <p className="text-stone max-w-2xl">
+                    <p className="text-tan max-w-2xl">
                         Explore o nosso trabalho em carpintaria, marcenaria, portas, janelas, exteriores e mobiliário corporativo em Luanda.
                     </p>
                 </div>
             </section>
 
-            <section className="bg-paper-alt py-14">
+            <section className="bg-ivory text-ink-soft py-14">
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
                     {/* Filtros */}
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -46,10 +49,10 @@ export default function ProductsIndex({ products, categories = [], filters = {},
                             <button
                                 type="button"
                                 onClick={() => applyFilters('', search)}
-                                className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                                className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                                     activeCategory === ''
-                                        ? 'bg-wood text-white'
-                                        : 'bg-paper border border-line text-stone hover:text-charcoal'
+                                        ? 'bg-ink text-cream-soft'
+                                        : 'bg-white border border-ivory-line text-tan-dark hover:border-gold'
                                 }`}
                             >
                                 Todos
@@ -59,10 +62,10 @@ export default function ProductsIndex({ products, categories = [], filters = {},
                                     key={cat.id}
                                     type="button"
                                     onClick={() => applyFilters(cat.slug, search)}
-                                    className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                                    className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                                         activeCategory === cat.slug
-                                            ? 'bg-wood text-white'
-                                            : 'bg-paper border border-line text-stone hover:text-charcoal'
+                                            ? 'bg-ink text-cream-soft'
+                                            : 'bg-white border border-ivory-line text-tan-dark hover:border-gold'
                                     }`}
                                 >
                                     {cat.name}
@@ -76,11 +79,11 @@ export default function ProductsIndex({ products, categories = [], filters = {},
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder="Pesquisar peça ou madeira..."
-                                className="flex-1 px-3.5 py-2 rounded-md bg-white border border-line text-sm text-charcoal focus:outline-none focus:border-wood"
+                                className="flex-1 px-4 py-2 rounded-xl bg-white border border-ivory-line text-sm text-ink-soft focus:outline-none focus:border-gold"
                             />
                             <button
                                 type="submit"
-                                className="px-4 py-2 rounded-md bg-wood hover:bg-wood-dark text-white font-medium text-sm transition-colors"
+                                className="px-4 py-2 rounded-xl bg-gold hover:bg-gold-bright text-ink font-semibold text-sm transition-colors"
                             >
                                 Filtrar
                             </button>
@@ -89,8 +92,8 @@ export default function ProductsIndex({ products, categories = [], filters = {},
 
                     {/* Grelha */}
                     {products.data.length === 0 ? (
-                        <div className="rounded-lg bg-white border border-line p-12 text-center space-y-3">
-                            <p className="text-lg font-medium text-charcoal">
+                        <div className="rounded-2xl bg-white border border-ivory-line p-12 text-center space-y-3">
+                            <p className="text-lg font-medium text-ink-soft">
                                 Nenhum produto encontrado para este filtro.
                             </p>
                             <button
@@ -99,41 +102,46 @@ export default function ProductsIndex({ products, categories = [], filters = {},
                                     setSearch('');
                                     applyFilters('', '');
                                 }}
-                                className="text-sm font-medium text-wood underline underline-offset-4"
+                                className="text-sm font-semibold text-gold-deep hover:underline"
                             >
                                 Limpar filtros
                             </button>
                         </div>
                     ) : (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                             {products.data.map((product) => (
                                 <Link
                                     key={product.id}
                                     href={`/produtos/${product.slug}`}
-                                    className="group flex flex-col space-y-3"
+                                    className="rounded-2xl bg-white border border-ivory-line overflow-hidden hover:border-gold transition-colors group flex flex-col"
                                 >
-                                    <div className="aspect-[4/3] rounded-lg overflow-hidden bg-paper border border-line">
+                                    <div className="aspect-[4/3] bg-walnut overflow-hidden">
                                         {product.image && (
                                             <img
                                                 src={product.image}
                                                 alt={product.alt}
                                                 loading="lazy"
-                                                className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
+                                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                             />
                                         )}
                                     </div>
-                                    <div className="space-y-1">
-                                        {product.category && (
-                                            <span className="text-xs text-stone">
-                                                {product.category.name}
-                                            </span>
-                                        )}
-                                        <h2 className="text-xl font-semibold text-charcoal group-hover:text-wood transition-colors">
-                                            {product.name}
-                                        </h2>
-                                        <p className="text-sm text-stone line-clamp-2">
-                                            {product.short_description}
-                                        </p>
+                                    <div className="p-6 flex-1 flex flex-col justify-between space-y-3">
+                                        <div className="space-y-2">
+                                            {product.category && (
+                                                <span className="font-mono text-[11px] uppercase tracking-wider text-gold-deep">
+                                                    {product.category.name}
+                                                </span>
+                                            )}
+                                            <h2 className="text-xl font-semibold text-ink-soft">
+                                                {product.name}
+                                            </h2>
+                                            <p className="text-sm text-tan-dark line-clamp-2">
+                                                {product.short_description}
+                                            </p>
+                                        </div>
+                                        <span className="text-sm font-semibold text-gold-deep pt-2 inline-block">
+                                            Ver detalhes &rarr;
+                                        </span>
                                     </div>
                                 </Link>
                             ))}
@@ -150,12 +158,12 @@ export default function ProductsIndex({ products, categories = [], filters = {},
                                     disabled={!link.url}
                                     onClick={() => link.url && router.visit(link.url, { preserveState: true })}
                                     dangerouslySetInnerHTML={{ __html: link.label }}
-                                    className={`px-3.5 py-2 rounded-md text-sm border transition-colors ${
+                                    className={`px-3.5 py-2 rounded-lg text-sm border transition-colors ${
                                         link.active
-                                            ? 'bg-wood text-white border-wood'
+                                            ? 'bg-ink text-cream-soft border-ink'
                                             : link.url
-                                                ? 'bg-white border-line text-charcoal hover:border-wood'
-                                                : 'bg-paper border-line text-stone-light/60 cursor-not-allowed'
+                                                ? 'bg-white border-ivory-line text-ink-soft hover:border-gold'
+                                                : 'bg-white/50 border-ivory-line text-tan-dark/50 cursor-not-allowed'
                                     }`}
                                 />
                             ))}

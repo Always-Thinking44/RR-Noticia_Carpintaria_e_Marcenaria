@@ -1,4 +1,4 @@
-import { Head, Link, usePage } from '@inertiajs/react';
+﻿import { Head, Link, usePage } from '@inertiajs/react';
 import useEmblaCarousel from 'embla-carousel-react';
 import { useCallback, useState } from 'react';
 import MainLayout from '../../Layouts/MainLayout';
@@ -24,20 +24,20 @@ export default function ProductShow({ product, relatedProducts = [], seo }) {
         <MainLayout whatsappContext={`Olá R.R. Notícia! Gostaria de informações sobre ${product.name}.`}>
             <Head title={seo?.title ?? `${product.name} — R.R. Notícia`} />
 
-            <section className="bg-paper py-12 lg:py-16">
+            <section className="bg-ivory text-ink-soft py-12 lg:py-16">
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
-                    <nav className="text-sm text-stone flex items-center gap-2">
-                        <Link href="/" className="hover:text-wood">Início</Link>
+                    <nav className="text-xs font-mono uppercase tracking-wider text-tan-dark flex items-center gap-2">
+                        <Link href="/" className="hover:text-gold-deep">Início</Link>
                         <span>/</span>
-                        <Link href="/produtos" className="hover:text-wood">Produtos</Link>
+                        <Link href="/produtos" className="hover:text-gold-deep">Produtos</Link>
                         <span>/</span>
-                        <span className="text-charcoal font-medium">{product.name}</span>
+                        <span className="text-ink-soft">{product.name}</span>
                     </nav>
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                         {/* Galeria Embla */}
                         <div className="lg:col-span-7 space-y-4">
-                            <div className="overflow-hidden rounded-lg border border-line bg-paper-alt" ref={emblaRef}>
+                            <div className="overflow-hidden rounded-2xl border border-ivory-line bg-walnut" ref={emblaRef}>
                                 <div className="flex">
                                     {product.images.map((img) => (
                                         <div key={img.id} className="flex-[0_0_100%] aspect-[4/3]">
@@ -58,8 +58,8 @@ export default function ProductShow({ product, relatedProducts = [], seo }) {
                                             key={img.id}
                                             type="button"
                                             onClick={() => selectSlide(idx)}
-                                            className={`w-20 h-16 rounded-md overflow-hidden border-2 shrink-0 transition-colors ${
-                                                selectedIndex === idx ? 'border-wood' : 'border-line opacity-70 hover:opacity-100'
+                                            className={`w-20 h-16 rounded-lg overflow-hidden border-2 shrink-0 transition-colors ${
+                                                selectedIndex === idx ? 'border-gold-deep' : 'border-ivory-line opacity-70 hover:opacity-100'
                                             }`}
                                         >
                                             <img src={img.url} alt={img.alt} className="w-full h-full object-cover" />
@@ -72,42 +72,42 @@ export default function ProductShow({ product, relatedProducts = [], seo }) {
                         {/* Informação */}
                         <div className="lg:col-span-5 space-y-6">
                             {product.category && (
-                                <span className="inline-block text-sm font-medium text-wood">
+                                <span className="inline-block font-mono text-xs uppercase tracking-widest text-gold-deep">
                                     {product.category.name}
                                 </span>
                             )}
-                            <h1 className="text-3xl sm:text-4xl font-semibold text-charcoal">
+                            <h1 className="text-3xl sm:text-4xl font-semibold text-ink-soft">
                                 {product.name}
                             </h1>
-                            <p className="text-stone leading-relaxed">
+                            <p className="text-tan-dark leading-relaxed">
                                 {product.description || product.short_description}
                             </p>
 
-                            <div className="border-y border-line divide-y divide-line text-sm">
+                            <div className="rounded-2xl bg-white border border-ivory-line p-5 space-y-3 text-sm">
                                 {product.wood_types && (
-                                    <div className="py-3 flex justify-between gap-4">
-                                        <span className="text-stone">Madeiras</span>
-                                        <span className="text-charcoal font-medium text-right">{product.wood_types}</span>
+                                    <div>
+                                        <span className="font-mono text-xs uppercase text-gold-deep block">Madeiras</span>
+                                        <span className="text-ink-soft">{product.wood_types}</span>
                                     </div>
                                 )}
                                 {product.finishes && (
-                                    <div className="py-3 flex justify-between gap-4">
-                                        <span className="text-stone">Acabamentos</span>
-                                        <span className="text-charcoal font-medium text-right">{product.finishes}</span>
+                                    <div>
+                                        <span className="font-mono text-xs uppercase text-gold-deep block">Acabamentos</span>
+                                        <span className="text-ink-soft">{product.finishes}</span>
                                     </div>
                                 )}
                                 {product.dimensions_note && (
-                                    <div className="py-3 flex justify-between gap-4">
-                                        <span className="text-stone">Dimensões</span>
-                                        <span className="text-charcoal font-medium text-right">{product.dimensions_note}</span>
+                                    <div>
+                                        <span className="font-mono text-xs uppercase text-gold-deep block">Dimensões</span>
+                                        <span className="text-ink-soft">{product.dimensions_note}</span>
                                     </div>
                                 )}
                             </div>
 
-                            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                            <div className="flex flex-col sm:flex-row gap-3">
                                 <Link
                                     href={`/orcamento?produto=${product.slug}`}
-                                    className="flex-1 text-center px-6 py-3.5 rounded-md bg-wood hover:bg-wood-dark text-white font-medium text-sm transition-colors"
+                                    className="flex-1 text-center px-6 py-3.5 rounded-xl bg-ink hover:bg-walnut text-cream-soft font-semibold text-sm transition-colors"
                                 >
                                     Pedir orçamento desta peça
                                 </Link>
@@ -115,7 +115,7 @@ export default function ProductShow({ product, relatedProducts = [], seo }) {
                                     href={whatsappHref}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex-1 text-center px-6 py-3.5 rounded-md border border-wood text-wood hover:bg-paper-alt font-medium text-sm transition-colors"
+                                    className="flex-1 text-center px-6 py-3.5 rounded-xl bg-gold hover:bg-gold-bright text-ink font-semibold text-sm transition-colors"
                                 >
                                     WhatsApp directo
                                 </a>
@@ -125,8 +125,8 @@ export default function ProductShow({ product, relatedProducts = [], seo }) {
 
                     {/* Relacionados */}
                     {relatedProducts.length > 0 && (
-                        <div className="pt-12 border-t border-line space-y-6">
-                            <h2 className="text-2xl font-semibold text-charcoal">
+                        <div className="pt-12 border-t border-ivory-line space-y-6">
+                            <h2 className="text-2xl font-semibold text-ink-soft">
                                 Outras peças da mesma categoria
                             </h2>
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
@@ -134,22 +134,22 @@ export default function ProductShow({ product, relatedProducts = [], seo }) {
                                     <Link
                                         key={item.id}
                                         href={`/produtos/${item.slug}`}
-                                        className="group space-y-2"
+                                        className="rounded-2xl bg-white border border-ivory-line overflow-hidden hover:border-gold transition-colors"
                                     >
-                                        <div className="aspect-[4/3] rounded-lg overflow-hidden bg-paper-alt border border-line">
+                                        <div className="aspect-[4/3] bg-walnut">
                                             {item.image && (
                                                 <img
                                                     src={item.image}
                                                     alt={item.name}
                                                     loading="lazy"
-                                                    className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
+                                                    className="w-full h-full object-cover"
                                                 />
                                             )}
                                         </div>
-                                        <h3 className="text-lg font-semibold text-charcoal group-hover:text-wood transition-colors">
-                                            {item.name}
-                                        </h3>
-                                        <p className="text-xs text-stone line-clamp-2">{item.short_description}</p>
+                                        <div className="p-4">
+                                            <h3 className="text-lg font-semibold text-ink-soft">{item.name}</h3>
+                                            <p className="text-xs text-tan-dark mt-1 line-clamp-2">{item.short_description}</p>
+                                        </div>
                                     </Link>
                                 ))}
                             </div>

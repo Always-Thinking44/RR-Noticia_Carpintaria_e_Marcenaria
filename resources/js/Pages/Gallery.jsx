@@ -14,29 +14,32 @@ export default function Gallery({ photos = [], seo }) {
         <MainLayout whatsappContext="Olá R.R. Notícia! Estive a ver a galeria de trabalhos e gostaria de pedir um orçamento.">
             <Head title={seo?.title ?? 'Galeria de Trabalhos — R.R. Notícia'} />
 
-            <section className="bg-paper border-b border-line py-14">
+            <section className="bg-ink py-16 border-b border-walnut-light">
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
-                    <div className="space-y-3 max-w-2xl">
-                        <h1 className="text-4xl sm:text-5xl font-semibold text-charcoal">
-                            Galeria de oficina e obras
+                    <div className="space-y-4 max-w-2xl">
+                        <p className="font-mono text-xs uppercase tracking-[0.16em] text-gold-bright">
+                            Galeria
+                        </p>
+                        <h1 className="text-4xl sm:text-5xl font-semibold text-cream-soft">
+                            Trabalhos reais em madeira
                         </h1>
-                        <p className="text-stone leading-relaxed">
-                            Fotografias reais de peças, portas, pergolados e mobiliário entregues em Luanda. Clique em qualquer imagem para ver os detalhes da linha ou obra.
+                        <p className="text-tan">
+                            Fotografias de peças, portas, pergolados e mobiliário entregues pela nossa oficina em Luanda.
                         </p>
                     </div>
                     <Link
                         href="/orcamento"
-                        className="px-5 py-3 rounded-md bg-wood hover:bg-wood-dark text-white font-medium text-sm transition-colors self-start md:self-auto"
+                        className="px-6 py-3 rounded-xl bg-gold hover:bg-gold-bright text-ink font-semibold text-sm transition-colors self-start md:self-auto"
                     >
                         Pedir orçamento
                     </Link>
                 </div>
             </section>
 
-            <section className="bg-paper-alt py-14">
+            <section className="bg-walnut py-14">
                 <div className="max-w-6xl mx-auto px-4 sm:px-6">
                     {photos.length === 0 ? (
-                        <div className="rounded-lg bg-white border border-line p-12 text-center text-stone">
+                        <div className="rounded-2xl bg-ink border border-walnut-light p-12 text-center text-tan">
                             Ainda não existem fotografias publicadas na galeria.
                         </div>
                     ) : (
@@ -45,19 +48,19 @@ export default function Gallery({ photos = [], seo }) {
                                 <Link
                                     key={photo.id}
                                     href={photo.href}
-                                    className={`group relative overflow-hidden rounded-lg bg-paper border border-line ${getBentoClasses(index)}`}
+                                    className={`group relative overflow-hidden rounded-2xl bg-ink border border-walnut-light hover:border-gold transition-colors ${getBentoClasses(index)}`}
                                 >
                                     <img
                                         src={photo.url}
                                         alt={photo.alt}
                                         loading="lazy"
-                                        className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
+                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                     />
-                                    <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-charcoal/80 via-charcoal/35 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                        <p className="font-display text-base font-semibold text-white">
+                                    <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-ink/90 via-ink/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                        <p className="font-display text-base font-semibold text-cream-soft">
                                             {photo.title}
                                         </p>
-                                        <p className="text-xs text-stone-200">
+                                        <p className="font-mono text-[11px] uppercase tracking-wider text-gold-bright">
                                             {photo.subtitle}
                                         </p>
                                     </div>
