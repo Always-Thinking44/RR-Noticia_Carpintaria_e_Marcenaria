@@ -1,5 +1,6 @@
 ﻿import { Head, Link, router } from '@inertiajs/react';
 import { useState } from 'react';
+import Reveal from '../../Components/Reveal';
 import MainLayout from '../../Layouts/MainLayout';
 
 export default function ProductsIndex({ products, categories = [], filters = {}, seo }) {
@@ -29,9 +30,6 @@ export default function ProductsIndex({ products, categories = [], filters = {},
 
             <section className="bg-ink py-16 border-b border-walnut-light">
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-4">
-                    <p className="font-mono text-xs uppercase tracking-[0.16em] text-gold-bright">
-                        Catálogo
-                    </p>
                     <h1 className="text-4xl sm:text-5xl font-semibold text-cream-soft">
                         Peças e soluções sob medida
                     </h1>
@@ -42,7 +40,7 @@ export default function ProductsIndex({ products, categories = [], filters = {},
             </section>
 
             <section className="bg-ivory text-ink-soft py-14">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
+                <Reveal className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
                     {/* Filtros */}
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                         <div className="flex flex-wrap gap-2">
@@ -139,8 +137,8 @@ export default function ProductsIndex({ products, categories = [], filters = {},
                                                 {product.short_description}
                                             </p>
                                         </div>
-                                        <span className="text-sm font-semibold text-gold-deep pt-2 inline-block">
-                                            Ver detalhes &rarr;
+                                        <span className="text-sm font-semibold text-gold-deep pt-2 inline-block underline underline-offset-4">
+                                            Ver detalhes
                                         </span>
                                     </div>
                                 </Link>
@@ -169,7 +167,7 @@ export default function ProductsIndex({ products, categories = [], filters = {},
                             ))}
                         </nav>
                     )}
-                </div>
+                </Reveal>
             </section>
         </MainLayout>
     );

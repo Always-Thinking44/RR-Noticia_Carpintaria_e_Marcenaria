@@ -1,4 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
+import Reveal from '../Components/Reveal';
 import MainLayout from '../Layouts/MainLayout';
 
 function getBentoClasses(index) {
@@ -17,9 +18,6 @@ export default function Gallery({ photos = [], seo }) {
             <section className="bg-ink py-16 border-b border-walnut-light">
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
                     <div className="space-y-4 max-w-2xl">
-                        <p className="font-mono text-xs uppercase tracking-[0.16em] text-gold-bright">
-                            Galeria
-                        </p>
                         <h1 className="text-4xl sm:text-5xl font-semibold text-cream-soft">
                             Trabalhos reais em madeira
                         </h1>
@@ -37,7 +35,7 @@ export default function Gallery({ photos = [], seo }) {
             </section>
 
             <section className="bg-walnut py-14">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6">
+                <Reveal className="max-w-6xl mx-auto px-4 sm:px-6">
                     {photos.length === 0 ? (
                         <div className="rounded-2xl bg-ink border border-walnut-light p-12 text-center text-tan">
                             Ainda não existem fotografias publicadas na galeria.
@@ -68,7 +66,7 @@ export default function Gallery({ photos = [], seo }) {
                             ))}
                         </div>
                     )}
-                </div>
+                </Reveal>
             </section>
         </MainLayout>
     );

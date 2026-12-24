@@ -36,9 +36,6 @@ export default function Quote({ products = [], selectedProductId = null, seo }) 
 
             <section className="bg-ink py-14 border-b border-walnut-light">
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-3">
-                    <p className="font-mono text-xs uppercase tracking-[0.16em] text-gold-bright">
-                        Orçamento
-                    </p>
                     <h1 className="text-4xl sm:text-5xl font-semibold text-cream-soft">
                         Peça o seu orçamento sob medida
                     </h1>

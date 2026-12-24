@@ -1,5 +1,6 @@
 ﻿import { Head, Link, usePage } from '@inertiajs/react';
 import BeforeAfterSlider from '../Components/BeforeAfterSlider';
+import Reveal from '../Components/Reveal';
 import MainLayout from '../Layouts/MainLayout';
 
 export default function About({ projects = [], partners = [], seo }) {
@@ -13,9 +14,6 @@ export default function About({ projects = [], partners = [], seo }) {
             <section className="bg-ink py-16 border-b border-walnut-light">
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                     <div className="lg:col-span-6 space-y-5">
-                        <p className="font-mono text-xs uppercase tracking-[0.16em] text-gold-bright">
-                            Nossa História
-                        </p>
                         <h1 className="text-4xl sm:text-5xl font-semibold text-cream-soft leading-tight">
                             15 anos de carpintaria e marcenaria em Luanda
                         </h1>
@@ -51,12 +49,9 @@ export default function About({ projects = [], partners = [], seo }) {
             {/* Obras Antes & Depois */}
             {projects.length > 0 && (
                 <section className="bg-ivory text-ink-soft py-16">
-                    <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
+                    <Reveal className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
                         <div>
-                            <p className="font-mono text-xs uppercase tracking-[0.16em] text-gold-deep">
-                                Portfólio de Obras
-                            </p>
-                            <h2 className="text-3xl font-semibold text-ink-soft mt-2">
+                            <h2 className="text-3xl font-semibold text-ink-soft">
                                 Comparador Antes &amp; Depois
                             </h2>
                             <p className="text-sm text-tan-dark mt-1">
@@ -97,17 +92,14 @@ export default function About({ projects = [], partners = [], seo }) {
                                 </div>
                             ))}
                         </div>
-                    </div>
+                    </Reveal>
                 </section>
             )}
 
             {/* Parceiros */}
             <section className="bg-walnut py-16 border-t border-walnut-light">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+                <Reveal className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
                     <div className="text-center space-y-2">
-                        <p className="font-mono text-xs uppercase tracking-[0.16em] text-gold-bright">
-                            Parceiros
-                        </p>
                         <h2 className="text-3xl font-semibold text-cream-soft">
                             Marcas e instituições que confiam em nós
                         </h2>
@@ -128,7 +120,7 @@ export default function About({ projects = [], partners = [], seo }) {
                             </div>
                         ))}
                     </div>
-                </div>
+                </Reveal>
             </section>
         </MainLayout>
     );
