@@ -155,19 +155,13 @@ export default function Home({ featuredProducts = [], partners = [], seo }) {
                         </div>
 
                         <div className="lg:col-span-7">
-                            <figure className="flex flex-col gap-gutter-sm">
-                                <div className="aspect-[4/3] w-full overflow-hidden rounded-sm border border-teak bg-surface-dark-elevated">
-                                    <img
-                                        src={site.images.hero}
-                                        alt="Artesão da R.R. Notícia na oficina em Luanda"
-                                        className="w-full h-full object-cover"
-                                    />
-                                </div>
-                                <figcaption className="flex items-center justify-between font-mono text-mono-sm text-on-surface-dark-muted">
-                                    <span>Oficina própria · Urbanização Nova Vida</span>
-                                    <span className="tabular-nums text-accent">Luanda, Angola</span>
-                                </figcaption>
-                            </figure>
+                            <div className="aspect-[4/3] w-full overflow-hidden rounded-sm border border-teak bg-surface-dark-elevated">
+                                <img
+                                    src={site.images.hero}
+                                    alt="Artesão da R.R. Notícia na oficina em Luanda"
+                                    className="w-full h-full object-cover"
+                                />
+                            </div>
                         </div>
                     </div>
                 </div>
